@@ -41,7 +41,7 @@ if [ ${#FILES[@]} -eq 0 ]; then
          LPSmall5p1 LPSmall5p2 LPSmall5p3 LPSmall5p4 LPSmall5s1 LPSmall5s2 LPSmall5s3 LPSmall5s4
          LPSmall5 TcLPFinal5
          Biplane4 TcLambda1 TcLambda2 TwoStep1 TwoStep2 TwoStep3 TwoStep4 TwoStepCert1 TrigSeven
-         TwoStepCert30a TwoStepCert30 TcTwoStepFinal TcTwoStepFinal32)
+         TwoStepCert30a TwoStepCert30 TcTwoStepFinal TcTwoStepFinal32 Norm16)
 fi
 cd "$PROJECT"
 for f in "${FILES[@]}"; do
