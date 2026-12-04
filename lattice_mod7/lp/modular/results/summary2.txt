@@ -1,0 +1,129 @@
+FOLLOW-UP EXPERIMENTS: LP for theta_K in M_22(Gamma_0(63)), det K = 9*7^a, with the extra row  U7: A[7] <= 14058
+systems: inf0 = cusps oo and 0;  full = four cusps (oo, 0, M7, M9);  extra = full + E1-E3 (see problem.py);  each + U7
+truncation as before: A[n] n<=260, B[j] j<=567, C7[l] l<=280, C9[l] l<=441
+flags:  V = certified exactly in run2.py (exact vertex + exact dual multipliers / Farkas multipliers) and
+            independently re-verified by verify2.py (python integers);  E = exact in run2.py only;  ? = not certified
+
+E-A (1)  status of the system with U7
+  a | inf0 + U7              | full + U7              | extra + U7            
+ 30 | feasible V             | INFEASIBLE V           | INFEASIBLE V          
+ 32 | feasible V             | feasible V             | feasible V            
+ 34 | feasible V             | feasible V             | feasible V            
+ 36 | feasible V             | feasible V             | feasible V            
+ 38 | feasible V             | feasible V             | feasible V            
+ 40 | feasible V             | feasible V             | feasible V            
+ 42 | feasible V             | feasible V             | feasible V            
+
+Farkas certificate of infeasibility, a = 30, full + U7   (file results/U7/K_a30_full_U7.json, key "farkas")
+    multipliers: 10 equalities (free sign), 163 inequalities (multiplier > 0); normalisation: sum of the inequality multipliers = 1
+    sum mu*rhs = 6.970560e+01 > 0   (exact value in the JSON: farkas_value)
+    equalities used: A[0]=1, A[1]=0, A[2]=0, A[3]=0, A[4]=0, A[5]=0, A[6]=0, B[0]=1, C7[0]=1, C9[0]=1
+         2 x A[.] >= 0                                    largest indices: A[12]
+        44 x B[.] >= 0                                    largest indices: B[237]
+        24 x B[.] >= known lower bound (> 0)              largest indices: B[77]
+        71 x C9[.] >= 0                                   largest indices: C9[361]
+         1 x C9[.] >= known lower bound (> 0)             largest indices: C9[98]
+         1 x U7 (-A[7] >= -14058), multiplier 7.737226e-05 largest indices: A[7]
+         1 x relation +A -C9 >= 0                         largest indices: A[9], C9[1]
+         8 x relation +B -C7 >= 0                         largest indices: B[72], C7[8]
+         6 x relation +B -C9 >= 0                         largest indices: B[91], C9[13]
+         5 x relation +C9 -A >= 0                         largest indices: A[28], C9[252]
+    inequality rows involving A: 9, B: 82, C7: 8, C9: 84   (a relation row counts for each kind it involves)
+    largest indices over the whole certificate: A[28], B[237], C7[8], C9[361]   (A[n]: norm 2n in K; B[j]: norm 2j/63 in K*; C7[l]: norm 2l/7 in K_7'; C9[l]: norm 2l/9 in K_9')
+
+Farkas certificate of infeasibility, a = 30, extra + U7   (file results/U7/K_a30_extra_U7.json, key "farkas")
+    multipliers: 10 equalities (free sign), 163 inequalities (multiplier > 0); normalisation: sum of the inequality multipliers = 1
+    sum mu*rhs = 5.064978e+01 > 0   (exact value in the JSON: farkas_value)
+    equalities used: A[0]=1, A[1]=0, A[2]=0, A[3]=0, A[4]=0, A[5]=0, A[6]=0, B[0]=1, C7[0]=1, C9[0]=1
+         3 x A[.] >= 0                                    largest indices: A[12]
+        45 x B[.] >= 0                                    largest indices: B[237]
+        24 x B[.] >= known lower bound (> 0)              largest indices: B[77]
+        52 x C9[.] >= 0                                   largest indices: C9[284]
+         1 x C9[.] >= known lower bound (> 0)             largest indices: C9[245]
+         1 x U7 (-A[7] >= -14058), multiplier 5.614394e-05 largest indices: A[7]
+         8 x relation +B -C7 >= 0                         largest indices: B[72], C7[8]
+         5 x relation +B -C9 >= 0                         largest indices: B[49], C9[7]
+         5 x relation +C9 -A >= 0                         largest indices: A[28], C9[252]
+        15 x relation +C9 -B >= 0                         largest indices: B[37], C9[259]
+         4 x relation +C9 -C9 >= 0                        largest indices: C9[36]
+    inequality rows involving A: 9, B: 97, C7: 8, C9: 82   (a relation row counts for each kind it involves)
+    largest indices over the whole certificate: A[28], B[237], C7[8], C9[284]   (A[n]: norm 2n in K; B[j]: norm 2j/63 in K*; C7[l]: norm 2l/7 in K_7'; C9[l]: norm 2l/9 in K_9')
+
+E-A (2)  exact minima / maxima over the system with U7
+         ("-" = not computed: the range of A[7] was the last step of the jobs and was only reached by the inf0 runs)
+variant inf0 + U7
+  a | A[7] [min,max]   | A[8] [min,max]                 | min A[8]+A[9]    | min A[8]+A[9]+A[10]
+ 30 | [0V, 14058V]     | [30890166.32V, 43125184.24V]   | 30890166.32V     | 30890166.32V      
+ 32 | [0V, 14058V]     | [0V, 143556832.8V]             | 3627.524769V     | 115989.2126V      
+ 34 | [0V, 14058V]     | [0V, 155812684V]               | 0V               | 0V                
+ 36 | [0V, 14058V]     | [0V, 157245872.2V]             | 0V               | 0V                
+ 38 | [0V, 14058V]     | [0V, 157450613.4V]             | 0V               | 0V                
+ 40 | [0V, 14058V]     | [0V, 157479862.1V]             | 0V               | 0V                
+ 42 | [0V, 14058V]     | [0V, 157484040.5V]             | 0V               | 0V                
+
+variant full + U7
+  a | A[7] [min,max]   | A[8] [min,max]                 | min A[8]+A[9]    | min A[8]+A[9]+A[10] | C7[1] [min,max]        | C7[2] [min,max]           
+ 30 | (system infeasible)
+ 32 | [-, -]           | [79072.40387V, 12448934.19V]   | 154558.4006V     | 154558.4006V       | [0V, 14058V]           | [0V, 316013.9629V]        
+ 34 | [-, -]           | [0V, 10454554.94V]             | 0V               | 0V                 | [0V, 14058V]           | [0V, 3036632.963V]        
+ 36 | [-, -]           | [0V, 7324200.599V]             | 0V               | 0V                 | [0V, 14058V]           | [0V, 14369332.27V]        
+ 38 | [-, -]           | [0V, 2210024.309V]             | 0V               | 0V                 | [0V, 14058V]           | [0V, 17293151.45V]        
+ 40 | [-, -]           | [0V, 470413.6043V]             | 0V               | 0V                 | [0V, 14058V]           | [0V, 19759810.73V]        
+ 42 | [-, -]           | [0V, 91721.36128V]             | 0V               | 0V                 | [0V, 14058V]           | [0V, 24841486.39V]        
+
+variant extra + U7
+  a | A[7] [min,max]   | A[8] [min,max]                 | min A[8]+A[9]    | min A[8]+A[9]+A[10] | C7[1] [min,max]        | C7[2] [min,max]           
+ 30 | (system infeasible)
+ 32 | [-, -]           | [85612.63099V, 12315641.79V]   | 155153.2768V     | 155153.2768V       | [0V, 14058V]           | [0V, 315046.6579V]        
+ 34 | [-, -]           | [0V, 10430175.27V]             | 0V               | 0V                 | [0V, 14058V]           | [0V, 3033309.995V]        
+ 36 | [-, -]           | [0V, 7315622.819V]             | 0V               | 0V                 | [0V, 14058V]           | [0V, 14367839.32V]        
+ 38 | [-, -]           | [0V, 2206483.85V]              | 0V               | 0V                 | [0V, 14058V]           | [0V, 17291491.01V]        
+ 40 | [-, -]           | [0V, 468673.5314V]             | 0V               | 0V                 | [0V, 14058V]           | [0V, 19754393.84V]        
+ 42 | [-, -]           | [0V, 91721.35949V]             | 0V               | 0V                 | [0V, 14058V]           | [0V, 24841382.06V]        
+
+NOTE: after the change of priorities the jobs full/extra + U7 were stopped after step E-A; E-B is available for inf0
+      (complete runs) and for extra (separate ladder-only runs, files K_a*_extra_U7ladder.json); E-C only for inf0; E-D only
+      as far as it is contained in E-A (range of C7[1]); the C7-ladder was not computed.
+
+E-B  ladder:  m(a) = largest m such that  {system + U7 + A[n] = 0 for 7 <= n < m}  (i.e. min K >= 2m) is feasible
+     certified on both sides: an exact vertex with A[7..m-1] = 0, and exact dual multipliers showing
+     A[m] >= v(a) > 0 on that set (so A[7..m] = 0, i.e. min K >= 2(m+1), is infeasible).   cell:  m  (v = min A[m])
+  a | inf0                         | full                         | extra                       
+ 30 | 8 V (v = 32436694.85)        | (infeasible already)         | (infeasible already)        
+ 32 | 9 V (v = 1406851.9)          | (not computed: dropped)      | 8 V (v = 361441.2301)       
+ 34 | 11 V (v = 170105.0787)       | (not computed: dropped)      | 10 V (v = 464862.7867)      
+ 36 | 14 V (v = 8202039.235)       | (not computed: dropped)      | 11 V (v = 31501.97923)      
+ 38 | 16 V (v = 1807314.64)        | (not computed: dropped)      | 12 V (v = 4418.564936)      
+ 40 | 19 V (v = 141000231.2)       | (not computed: dropped)      | 14 V (v = 19198.40725)      
+ 42 | 21 V (v = 166960183.6)       | (not computed: dropped)      | 14 V (v = 409.368294)       
+
+E-C  (a) min S_M,  S_M = A[7] + ... + A[M],  over the system with U7.   For M < m(a): min S_M = 0 (by E-B, all A[n] >= 0).
+     (b) min A[M] subject to A[n] = 0 for 7 <= n < M:  0 for M < m(a);  v(a) of table E-B for M = m(a);
+         for M = m(a)+1 the constraint set is empty (infeasible).
+  a | variant | m   | min S_m                  | min S_{m+1}              | min A[m] | A[7..m-1]=0  
+ 30 | inf0    | 8   | 30904224.32V             | 30904224.32V             | 32436694.85V            
+ 32 | inf0    | 9   | 17685.52477V             | 130047.2126V             | 1406851.9V              
+ 34 | inf0    | 11  | 133.3123792V             | 3578.856968V             | 170105.0787V            
+ 36 | inf0    | 14  | 444.9941682V             | 1526.046078V             | 8202039.235V            
+ 38 | inf0    | 16  | 27.70324911V             | 586.0766362V             | 1807314.64V             
+ 40 | inf0    | 19  | 323.1353811V             | 1085.248744V             | 141000231.2V            
+ 42 | inf0    | 21  | 182.3155486V             | 638.4298444V             | 166960183.6V            
+
+E-D  C7[l] = number of vectors of norm 2l/7 in K_7' = K + 9K*.   Range of C7[1] over the system with U7, and
+     L(a) = largest L such that  {system + U7 + C7[l] = 0 for 1 <= l < L}  is feasible  (w = min C7[L] on that set > 0)
+  a | variant | C7[1] [min,max]            | L  (w = min C7[L])            
+ 32 | full    | [0V, 14058V]               | (not computed: dropped)       
+ 32 | extra   | [0V, 14058V]               | (not computed: dropped)       
+ 34 | full    | [0V, 14058V]               | (not computed: dropped)       
+ 34 | extra   | [0V, 14058V]               | (not computed: dropped)       
+ 36 | full    | [0V, 14058V]               | (not computed: dropped)       
+ 36 | extra   | [0V, 14058V]               | (not computed: dropped)       
+ 38 | full    | [0V, 14058V]               | (not computed: dropped)       
+ 38 | extra   | [0V, 14058V]               | (not computed: dropped)       
+ 40 | full    | [0V, 14058V]               | (not computed: dropped)       
+ 40 | extra   | [0V, 14058V]               | (not computed: dropped)       
+ 42 | full    | [0V, 14058V]               | (not computed: dropped)       
+ 42 | extra   | [0V, 14058V]               | (not computed: dropped)       
+
+bookkeeping (files K_a*_U7.json): 208 optima computed, 208 certified exactly in run2.py; verify2.py re-verified 241 optima in all files
+jobs stopped after E-A (coordinator: E-B..E-D dropped): a=32 full, a=32 extra, a=34 full, a=34 extra, a=36 full, a=36 extra, a=38 full, a=38 extra, a=40 full, a=40 extra, a=42 full, a=42 extra
