@@ -1,0 +1,153 @@
+HYBRID LP:  theta_K in M_22(Gamma_0(63)) (c in Q^172)  +  theta_Lambda in M_22(Gamma_0(7)) (d in Q^15),  Lambda = K_3',  det K = 9*7^a
+systems (see hybrid.py):
+  H       = `extra` system for K + U7 (A[7] <= 14058) + Lambda-block of lam_lp.py (positivity, known lower bounds, inclusions)
+            + linking equalities C9[9n] = A_Lam[n] (n <= 49), B[9l] = B_Lam[l] (l <= 63) + A_Lam[n] = A[n] (n <= 10)
+  Hnolink = H without the linking equalities      (K and Lambda coupled only by A_Lam[n] = A[n], n <= 10)
+  Hinf0   = H with the K-part reduced to `inf0`   (no C7/C9 rows of the K-system; linking equalities kept)
+flags: V = exact certificate in run_h.py + independent re-verification by verify_h.py;  E = exact in run_h.py only;  ? = not certified
+
+H0  validation of the linking equalities on explicit lattices (sanity_hybrid.py, log sanity_hybrid.log; all exact)
+    18 test lattices X = c_i + b1^k + E8^m (i = 1,2,3; m = 0..5; k = 21 - 4m; a_X = k + 1), overlattice X_3 = b1^(k+1) + E8^m:
+    C9_X[9n] = [q^n] theta_b^(k+1) E4^m (n <= 49), B_X[9l] = S-row of lam.py (l <= 63), and all rows of the unpruned
+    systems H / Hinf0 built for the target X hold at (c_X, d_X):  18 of 18 lattices pass
+    control: c2+b1^5+E8^4 with d of c1+b1^5+E8^4 (same overlattice theta series): 0 eq / 0 ineq violated (expected 0/0)
+    control: c2+b1^5+E8^4 with d of c2+b1^9+E8^3 (different lattice): 114 eq / 44 ineq violated, first: B_Lam[0]=1 (expected > 0)
+    control: wrong a (7^(a/2) multiplied by 7): 65 of 65 equalities involving B_Lam violated (expected > 0)
+    information: constraint 3 (A_Lam[n] = A[n], n <= 10) on X: 10 eq violated (K-specific, not expected to hold for X)
+    [LP] X = c2 + b1^5 + E8^4, system H: 120 equalities, rank 62 (consistent: True), 3153 inequalities, 187 variables
+    [LP] status: feasible after 1229 pivots (1443s); exact vertex check: True {'violations': 0, 'first_violated': None}
+    [LP] min sum_j B[j]/max(B_X[j],1): optimal, 1516 pivots (1608s); primal exact: True, dual exact: True, value == dual bound: True, value == value at theta_X: True, optimal vertex == (c_X, d_X): True
+
+H1  status
+  a | H                    | Hnolink              | Hinf0               
+ 30 | INFEASIBLE V         | INFEASIBLE V         | INFEASIBLE V        
+ 32 | feasible V           | feasible V           | feasible V          
+ 34 | feasible V           | feasible V           | feasible V          
+ 36 | feasible V           | feasible V           | feasible V          
+ 38 | feasible V           | feasible V           | feasible V          
+ 40 | feasible V           | feasible V           | feasible V          
+ 42 | feasible V           | feasible V           | feasible V          
+    system H      : 136 equalities of exact rank 78 (consistent), 187 variables, 3052 inequalities after pruning
+    system Hnolink: 22 equalities of exact rank 22 (consistent), 187 variables, 3052 inequalities after pruning
+    system Hinf0  : 134 equalities of exact rank 77 (consistent), 187 variables, 2086 inequalities after pruning
+
+Farkas certificate, a = 30, system H  (results/hybrid/H_a30.json, key "farkas")
+    13 equalities (free sign) and 9 inequalities (multiplier > 0, sum normalised to 1);  sum mu*rhs = 3.978096e+04 > 0
+    equalities by type (count, largest index): +A_Lam = const: 7 (<= 6); +A_Lam -A = const: 3 (<= 10); +B -B_Lam = const: 2 (<= 54); +B_Lam = const: 1 (<= 0)
+         1 x A[.] >= 0                                      largest indices: A[10]
+         2 x B[.] >= known lower bound (> 0)                largest indices: B[54]
+         3 x B_Lam[.] >= known lower bound (> 0)            largest indices: B_Lam[5]
+         1 x C9[.] >= 0                                     largest indices: C9[1]
+         1 x U7 (-A[7] >= -14058), multiplier 3.123745e-02  largest indices: A[7]
+         1 x relation +A -C9 >= 0                           largest indices: A[9], C9[1]
+    largest indices over the whole certificate: A[10], B[54], C9[1], A_Lam[10], B_Lam[6]
+
+Farkas certificate, a = 30, system Hnolink  (results/hybrid/Hnolink_a30.json, key "farkas")
+    10 equalities (free sign) and 8 inequalities (multiplier > 0, sum normalised to 1);  sum mu*rhs = 3.551411e+04 > 0
+    equalities by type (count, largest index): +A_Lam = const: 7 (<= 6); +A_Lam -A = const: 2 (<= 9); +B_Lam = const: 1 (<= 0)
+         1 x A[.] >= 0                                      largest indices: A[9]
+         1 x A_Lam[.] >= 0                                  largest indices: A_Lam[12]
+         5 x B_Lam[.] >= known lower bound (> 0)            largest indices: B_Lam[6]
+         1 x U7 (-A[7] >= -14058), multiplier 2.575915e-02  largest indices: A[7]
+    largest indices over the whole certificate: A[9], A_Lam[12], B_Lam[6]
+
+Farkas certificate, a = 30, system Hinf0  (results/hybrid/Hinf0_a30.json, key "farkas")
+    16 equalities (free sign) and 8 inequalities (multiplier > 0, sum normalised to 1);  sum mu*rhs = 3.979400e+04 > 0
+    equalities by type (count, largest index): +A_Lam = const: 7 (<= 6); +A_Lam -A = const: 3 (<= 10); +B -B_Lam = const: 5 (<= 54); +B_Lam = const: 1 (<= 0)
+         2 x A[.] >= 0                                      largest indices: A[10]
+         5 x B[.] >= known lower bound (> 0)                largest indices: B[54]
+         1 x U7 (-A[7] >= -14058), multiplier 3.124769e-02  largest indices: A[7]
+    largest indices over the whole certificate: A[10], B[54], A_Lam[10], B_Lam[6]
+
+H2  exact minima / maxima
+system H
+  a | A[7] [min,max]                 | A[8] [min,max]                   | A[9] [min,max]               | A[10] [min,max]              | min A[8]+A[9]      | min A[8]+A[9]+A[10]
+ 30 | (system infeasible)
+ 32 | [674.4118257V, 14058V]         | [554516.4692V, 8689887.567V]     | [0V, 22070287.11V]           | [0V, 239982987V]             | 554516.4692V       | 554516.4692V      
+ 34 | [0V, 14058V]                   | [0V, 7337333.381V]               | [0V, 10105838.41V]           | [0V, 60083668.95V]           | 0V                 | 0V                
+ 36 | [0V, 14058V]                   | [0V, 6051745.101V]               | [0V, 5733890.006V]           | [0V, 34164567.15V]           | 0V                 | 0V                
+ 38 | [0V, 14058V]                   | [0V, 1927940.182V]               | [0V, 5017706.574V]           | [0V, 24236540.83V]           | 0V                 | 0V                
+ 40 | [0V, 14058V]                   | [0V, 444390.3288V]               | [0V, 1534622.974V]           | [0V, 4471353.705V]           | 0V                 | 0V                
+ 42 | [0V, 14058V]                   | [0V, 86289.15385V]               | [0V, 293773.0651V]           | [0V, 812019.9513V]           | 0V                 | 0V                
+
+system Hnolink
+  a | A[7] [min,max]                 | A[8] [min,max]                   | A[9] [min,max]               | A[10] [min,max]              | min A[8]+A[9]      | min A[8]+A[9]+A[10]
+ 30 | (system infeasible)
+ 32 | [674.4118257V, 14058V]         | [554516.4692V, 8689887.567V]     | [0V, 22070287.11V]           | [0V, 239982987V]             | 554516.4692V       | 554516.4692V      
+ 34 | [0V, 14058V]                   | [0V, 7337333.381V]               | [0V, 10105838.41V]           | [0V, 60083668.95V]           | 0V                 | 0V                
+ 36 | [0V, 14058V]                   | [0V, 7144111.355V]               | [0V, 5768223.767V]           | [0V, 34383766.38V]           | 0V                 | 0V                
+ 38 | [0V, 14058V]                   | [0V, 1927940.182V]               | [0V, 5017706.574V]           | [0V, 28751916.46V]           | 0V                 | 0V                
+ 40 | [0V, 14058V]                   | [0V, 445924.6577V]               | [0V, 1534622.974V]           | [0V, 4646335.51V]            | 0V                 | 0V                
+ 42 | [0V, 14058V]                   | [0V, 87383.54325V]               | [0V, 301159.1643V]           | [0V, 826404.941V]            | 0V                 | 0V                
+
+system Hinf0
+  a | A[7] [min,max]                 | A[8] [min,max]                   | A[9] [min,max]               | A[10] [min,max]              | min A[8]+A[9]      | min A[8]+A[9]+A[10]
+ 30 | (system infeasible)
+ 32 | [674.4118257V, 14058V]         | [554516.4692V, 8689887.567V]     | [0V, 22070287.11V]           | [0V, 239982987V]             | 554516.4692V       | 554516.4692V      
+ 34 | [0V, 14058V]                   | [0V, 7337333.381V]               | [0V, 10105838.41V]           | [0V, 60083668.95V]           | 0V                 | 0V                
+ 36 | [0V, 14058V]                   | [0V, 7144111.355V]               | [0V, 5768223.767V]           | [0V, 34383766.38V]           | 0V                 | 0V                
+ 38 | [0V, 14058V]                   | [0V, 1927940.182V]               | [0V, 5017706.574V]           | [0V, 28772745.79V]           | 0V                 | 0V                
+ 40 | [0V, 14058V]                   | [0V, 445924.6577V]               | [0V, 1534622.974V]           | [0V, 4646335.51V]            | 0V                 | 0V                
+ 42 | [0V, 14058V]                   | [0V, 87383.54325V]               | [0V, 301159.1643V]           | [0V, 826404.941V]            | 0V                 | 0V                
+
+H3  ladders in the systems H and Hinf0   (S = system)
+    m_K(a)   = largest m such that {S + A[n] = 0 for 7 <= n < m} is feasible       (min K >= 2m not excluded by S)
+    m_Lam(a) = largest m such that {S + A_Lam[n] = 0 for 7 <= n < m} is feasible   (min Lambda >= 2m not excluded by S)
+    both sides certified: exact vertex with the zeros, and exact dual multipliers for  min A[m] = v > 0  on that set;
+    ">= 31": the ladder was only run up to index 30 (all minima 0 up to there)
+  a | system | m_K  (v = min A[m_K])              | m_Lam  (v = min A_Lam[m_Lam])     
+ 30 | H      | (system infeasible)
+ 30 | Hinf0  | (system infeasible)
+ 32 | H      | 7 V (v = 674.4118257)              | 7 V (v = 674.4118257)             
+ 32 | Hinf0  | 7 V (v = 674.4118257)              | 7 V (v = 674.4118257)             
+ 34 | H      | 9 V (v = 49756)                    | 9 V (v = 49756)                   
+ 34 | Hinf0  | 9 V (v = 49756)                    | 9 V (v = 49756)                   
+ 36 | H      | 10 V (v = 574)                     | 10 V (v = 574)                    
+ 36 | Hinf0  | 10 V (v = 574)                     | 10 V (v = 574)                    
+ 38 | H      | 12 V (v = 5192.311107)             | 12 V (v = 69062)                  
+ 38 | Hinf0  | 16 V (v = 12707119.12)             | 12 V (v = 69062)                  
+ 40 | H      | 13 V (v = 1931.10958)              | 12 V (v = 8162)                   
+ 40 | Hinf0  | 18 V (v = 16785521.88)             | 12 V (v = 8162)                   
+ 42 | H      | 14 V (v = 1180.064033)             | 13 V (v = 2632)                   
+ 42 | Hinf0  | 20 V (v = 19556425.17)             | 13 V (v = 2632)                   
+
+reference 1: the 15-dimensional LP for Lambda alone (coordinator, ../level7; numbers as quoted in the task, not recomputed here;
+             the files ../level7/lam_a*_u7.json were being rewritten with other options while this ran, so they are not read):
+             with U7: a = 30 infeasible;  a = 32: A[7] >= 675, A[8] >= 554516.
+
+reference 2: 172-dimensional systems + U7 without Lambda (E-A; results/U7, flags from run2.py / verify2.py)
+ 30 | inf0  | feasible V | A[7] in [0V, 14058V] | A[8] in [30890166.32V, 43125184.24V] | min A[8]+A[9] = 30890166.32V | min A[8]+A[9]+A[10] = 30890166.32V
+ 32 | inf0  | feasible V | A[7] in [0V, 14058V] | A[8] in [0V, 143556832.8V] | min A[8]+A[9] = 3627.524769V | min A[8]+A[9]+A[10] = 115989.2126V
+ 34 | inf0  | feasible V | A[7] in [0V, 14058V] | A[8] in [0V, 155812684V] | min A[8]+A[9] = 0V | min A[8]+A[9]+A[10] = 0V
+ 36 | inf0  | feasible V | A[7] in [0V, 14058V] | A[8] in [0V, 157245872.2V] | min A[8]+A[9] = 0V | min A[8]+A[9]+A[10] = 0V
+ 38 | inf0  | feasible V | A[7] in [0V, 14058V] | A[8] in [0V, 157450613.4V] | min A[8]+A[9] = 0V | min A[8]+A[9]+A[10] = 0V
+ 40 | inf0  | feasible V | A[7] in [0V, 14058V] | A[8] in [0V, 157479862.1V] | min A[8]+A[9] = 0V | min A[8]+A[9]+A[10] = 0V
+ 42 | inf0  | feasible V | A[7] in [0V, 14058V] | A[8] in [0V, 157484040.5V] | min A[8]+A[9] = 0V | min A[8]+A[9]+A[10] = 0V
+ 30 | full  | INFEASIBLE V
+ 32 | full  | feasible V | A[7] in [-, -] | A[8] in [79072.40387V, 12448934.19V] | min A[8]+A[9] = 154558.4006V | min A[8]+A[9]+A[10] = 154558.4006V | C7[1] in [0V, 14058V] | C7[2] in [0V, 316013.9629V]
+ 34 | full  | feasible V | A[7] in [-, -] | A[8] in [0V, 10454554.94V] | min A[8]+A[9] = 0V | min A[8]+A[9]+A[10] = 0V | C7[1] in [0V, 14058V] | C7[2] in [0V, 3036632.963V]
+ 36 | full  | feasible V | A[7] in [-, -] | A[8] in [0V, 7324200.599V] | min A[8]+A[9] = 0V | min A[8]+A[9]+A[10] = 0V | C7[1] in [0V, 14058V] | C7[2] in [0V, 14369332.27V]
+ 38 | full  | feasible V | A[7] in [-, -] | A[8] in [0V, 2210024.309V] | min A[8]+A[9] = 0V | min A[8]+A[9]+A[10] = 0V | C7[1] in [0V, 14058V] | C7[2] in [0V, 17293151.45V]
+ 40 | full  | feasible V | A[7] in [-, -] | A[8] in [0V, 470413.6043V] | min A[8]+A[9] = 0V | min A[8]+A[9]+A[10] = 0V | C7[1] in [0V, 14058V] | C7[2] in [0V, 19759810.73V]
+ 42 | full  | feasible V | A[7] in [-, -] | A[8] in [0V, 91721.36128V] | min A[8]+A[9] = 0V | min A[8]+A[9]+A[10] = 0V | C7[1] in [0V, 14058V] | C7[2] in [0V, 24841486.39V]
+ 30 | extra | INFEASIBLE V
+ 32 | extra | feasible V | A[7] in [-, -] | A[8] in [85612.63099V, 12315641.79V] | min A[8]+A[9] = 155153.2768V | min A[8]+A[9]+A[10] = 155153.2768V | C7[1] in [0V, 14058V] | C7[2] in [0V, 315046.6579V]
+ 34 | extra | feasible V | A[7] in [-, -] | A[8] in [0V, 10430175.27V] | min A[8]+A[9] = 0V | min A[8]+A[9]+A[10] = 0V | C7[1] in [0V, 14058V] | C7[2] in [0V, 3033309.995V]
+ 36 | extra | feasible V | A[7] in [-, -] | A[8] in [0V, 7315622.819V] | min A[8]+A[9] = 0V | min A[8]+A[9]+A[10] = 0V | C7[1] in [0V, 14058V] | C7[2] in [0V, 14367839.32V]
+ 38 | extra | feasible V | A[7] in [-, -] | A[8] in [0V, 2206483.85V] | min A[8]+A[9] = 0V | min A[8]+A[9]+A[10] = 0V | C7[1] in [0V, 14058V] | C7[2] in [0V, 17291491.01V]
+ 40 | extra | feasible V | A[7] in [-, -] | A[8] in [0V, 468673.5314V] | min A[8]+A[9] = 0V | min A[8]+A[9]+A[10] = 0V | C7[1] in [0V, 14058V] | C7[2] in [0V, 19754393.84V]
+ 42 | extra | feasible V | A[7] in [-, -] | A[8] in [0V, 91721.35949V] | min A[8]+A[9] = 0V | min A[8]+A[9]+A[10] = 0V | C7[1] in [0V, 14058V] | C7[2] in [0V, 24841382.06V]
+
+reference 3: ladder m_K in the 172-dimensional systems + U7 without Lambda (results/U7; inf0: complete runs, extra: ladder-only runs)
+             cell: m (v = min A[m] subject to A[n] = 0, 7 <= n < m)
+  a | inf0 + U7                      | extra + U7                    
+ 30 | 8 V (v = 32436694.85)          | (system infeasible)           
+ 32 | 9 V (v = 1406851.9)            | 8 V (v = 361441.2301)         
+ 34 | 11 V (v = 170105.0787)         | 10 V (v = 464862.7867)        
+ 36 | 14 V (v = 8202039.235)         | 11 V (v = 31501.97923)        
+ 38 | 16 V (v = 1807314.64)          | 12 V (v = 4418.564936)        
+ 40 | 19 V (v = 141000231.2)         | 14 V (v = 19198.40725)        
+ 42 | 21 V (v = 166960183.6)         | 14 V (v = 409.368294)         
+
+bookkeeping (hybrid): 267 optima computed, 267 certified exactly in run_h.py, 267 re-verified by verify_h.py
+hybrid jobs not complete: none
